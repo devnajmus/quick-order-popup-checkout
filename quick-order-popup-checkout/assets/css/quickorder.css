@@ -1,0 +1,324 @@
+/* Scoped and isolated styles for Quick Order Popup */
+:where(#qopc-popup) {
+  --qopc-accent: #1f7a8c; /* Default from admin settings */
+  --qopc-total-bg: #1f7a8c; /* Default from admin settings */
+  --qopc-product-price: #6b7280; /* Default from admin settings */
+  --qopc-bg: #ffffff;
+  --qopc-text: #1f2a44;
+  --qopc-border: #e5e7eb;
+  --qopc-error: #dc2626;
+
+  all: initial; /* Reset inherited styles */
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  box-sizing: border-box;
+  contain: content; /* CSS containment to limit style leakage */
+}
+
+#qopc-popup * {
+  box-sizing: inherit;
+}
+
+#qopc-popup {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 100%;
+  height: 100%;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.5);
+}
+
+#qopc-popup.qopc-open {
+  display: flex;
+}
+
+#qopc-popup .qopc-popup-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: inherit;
+}
+
+#qopc-popup .qopc-popup-content {
+  background: var(--qopc-bg);
+  color: var(--qopc-text);
+  width: 90%;
+  max-width: 500px;
+  max-height: 90vh;
+  overflow-y: auto;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  position: relative;
+  padding: 16px;
+  margin: 0 auto; /* Ensure no side offset */
+}
+
+/* Header */
+#qopc-popup .qopc-popup-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--qopc-border);
+}
+
+#qopc-popup .qopc-popup-header h3 {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+#qopc-popup .qopc-close {
+  background: none;
+  border: none;
+  font-size: 1.5rem;
+  cursor: pointer;
+  color: var(--qopc-text);
+}
+
+/* Customer Information */
+#qopc-popup .qopc-customer-info h4 {
+  font-size: 1.1rem;
+  margin: 16px 0 8px;
+}
+
+#qopc-popup .qopc-form-row {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+#qopc-popup .qopc-form-group {
+  display: flex;
+  flex-direction: column;
+}
+
+#qopc-popup .qopc-form-group label {
+  font-size: 0.9rem;
+  margin-bottom: 4px;
+}
+
+#qopc-popup .qopc-form-group input,
+#qopc-popup .qopc-form-group textarea,
+#qopc-popup .qopc-form-group select {
+  border: 1px solid var(--qopc-border);
+  border-radius: 4px;
+  padding: 8px;
+  font-size: 0.9rem;
+  width: 100%;
+}
+
+#qopc-popup .qopc-form-group textarea {
+  resize: vertical;
+  min-height: 80px;
+}
+
+/* Product Information */
+#qopc-popup .qopc-products h4 {
+  font-size: 1.1rem;
+  margin: 16px 0 8px;
+}
+
+#qopc-popup .qopc-product-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--qopc-border);
+}
+
+#qopc-popup .qopc-product-image img {
+  width: 60px;
+  height: 60px;
+  object-fit: cover;
+  border-radius: 4px;
+}
+
+#qopc-popup .qopc-product-info {
+  flex: 1;
+}
+
+#qopc-popup .qopc-product-title {
+  font-size: 1rem;
+  margin: 0 0 4px;
+}
+
+#qopc-popup .qopc-variation-info {
+  font-size: 0.85rem;
+  color: var(--qopc-product-price);
+}
+
+#qopc-popup .qopc-product-price {
+  font-size: 0.9rem;
+  color: var(--qopc-product-price);
+}
+
+#qopc-popup .qopc-quantity-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+#qopc-popup .qopc-qty-btn {
+  background: var(--qopc-border);
+  border: none;
+  padding: 4px 8px;
+  cursor: pointer;
+  font-size: 1rem;
+  border-radius: 4px;
+}
+
+#qopc-popup .qopc-quantity {
+  width: 60px;
+  text-align: center;
+  border: 1px solid var(--qopc-border);
+  border-radius: 4px;
+  padding: 4px;
+}
+
+#qopc-popup .qopc-row-total {
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+#qopc-popup .qopc-remove-product {
+  background: none;
+  border: none;
+  font-size: 1.2rem;
+  cursor: pointer;
+  color: var(--qopc-error);
+}
+
+#qopc-popup .qopc-variation-required {
+  color: var(--qopc-error);
+}
+
+#qopc-popup .qopc-subtotal {
+  display: flex;
+  justify-content: space-between;
+  padding: 12px 0;
+  font-size: 1rem;
+}
+
+/* Shipping Method */
+#qopc-popup .qopc-shipping h4 {
+  font-size: 1.1rem;
+  margin: 16px 0 8px;
+}
+
+#qopc-popup .qopc-shipping select {
+  width: 100%;
+  padding: 8px;
+}
+
+#qopc-popup .qopc-shipping-cost {
+  display: flex;
+  justify-content: space-between;
+  padding: 12px 0;
+  font-size: 1rem;
+}
+
+#qopc-popup .qopc-payment-methods {
+  margin: 16px 0;
+}
+
+#qopc-popup .qopc-payment-methods legend {
+  font-size: 1.1rem;
+  margin-bottom: 8px;
+}
+
+#qopc-popup .qopc-payment-method {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+#qopc-popup .qopc-payment-title {
+  font-weight: 600;
+}
+
+#qopc-popup .qopc-payment-desc {
+  font-size: 0.85rem;
+  color: var(--qopc-product-price);
+}
+
+/* Total */
+#qopc-popup .qopc-total {
+  display: flex;
+  justify-content: space-between;
+  padding: 12px 10px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  background: var(--qopc-total-bg);
+  color: #ffffff;
+  border-radius: 4px;
+}
+
+/* Footer Actions */
+#qopc-popup .qopc-footer {
+  display: flex;
+  justify-content: space-between;
+  padding-top: 16px;
+  gap: 12px;
+}
+
+#qopc-popup .qopc-footer button {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 1rem;
+}
+
+#qopc-popup .qopc-cancel {
+  background: var(--qopc-border);
+  color: var(--qopc-text);
+}
+
+#qopc-popup .qopc-place-order {
+  background: var(--qopc-accent);
+  color: #ffffff;
+}
+
+#qopc-popup .qopc-place-order:disabled {
+  background: #cccccc;
+  cursor: not-allowed;
+}
+
+/* Responsive Design */
+@media (min-width: 480px) {
+  #qopc-popup .qopc-popup-content {
+    width: 85%;
+    max-width: 450px;
+  }
+}
+
+@media (min-width: 768px) {
+  #qopc-popup .qopc-form-row {
+    flex-direction: row;
+  }
+
+  #qopc-popup .qopc-form-group {
+    flex: 1;
+  }
+
+  #qopc-popup .qopc-popup-content {
+    padding: 24px;
+    width: 80%;
+    max-width: 500px;
+  }
+}
+
+@media (min-width: 1024px) {
+  #qopc-popup .qopc-popup-content {
+    width: 70%;
+    max-width: 600px;
+  }
+}
